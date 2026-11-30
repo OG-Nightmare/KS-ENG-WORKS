@@ -1,0 +1,150 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoShowcase from '@/components/VideoShowcase.astro';
+import { PROJECT_CASE_STUDIES } from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+
+const categories = [
+  'All',
+  'Defence and security',
+  'Broadcasting and communication',
+  'Healthcare',
+  'Mobile exhibitions',
+  'Custom special-purpose vehicles',
+];
+---
+
+<BaseLayout
+  title="Project Case Studies & Deployments | KS Engineering Works"
+  description="Filterable portfolio of NSG SHERPA, DSNG Army, Doordarshan OB vans, Schneider Electric expandable trucks, Mobile Medical Units, and custom vehicle builds."
+>
+  <section class="border-b border-white/10 bg-[#111111] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Portfolio &amp; Evidence</span>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">
+        Project Case Studies
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        Verified special-purpose vehicle deployments across defence, national broadcasting, healthcare outreach, and corporate roadshows.
+      </p>
+
+      <!-- Interactive Category Filters -->
+      <div class="mt-8 flex flex-wrap gap-2" role="group" aria-label="Filter projects by industry">
+        {categories.map((cat, i) => (
+          <button
+            type="button"
+            data-filter={cat}
+            class={`project-filter-btn border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition ${
+              i === 0
+                ? 'border-[#B70917] bg-[#B70917] text-white'
+                : 'border-white/15 bg-[#191919] text-neutral-300 hover:border-[#B70917]'
+            }`}
+          >
+            {cat}
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div id="projects-grid" class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {PROJECT_CASE_STUDIES.map((proj) => (
+        <article
+          data-category={proj.category}
+          class="project-card group flex flex-col border border-white/10 bg-[#191919] transition hover:border-[#B70917]"
+        >
+          <a href={`/projects/${proj.slug}`} class="relative block aspect-video overflow-hidden bg-black">
+            <Picture
+              src={VEHICLE_IMAGES[proj.imageKey]}
+              formats={['avif', 'webp']}
+              widths={[480, 768]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              alt={`${proj.title} fabricated by KS Engineering Works`}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3 left-3 bg-[#111111]/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F5F5F5] uppercase">
+              {proj.category}
+            </span>
+          </a>
+          <div class="flex flex-1 flex-col p-6">
+            <span class="text-[11px] font-semibold tracking-wider text-[#B70917] uppercase">{proj.client}</span>
+            <h2 class="mt-1.5 font-display text-2xl font-bold text-[#F5F5F5] uppercase">
+              <a href={`/projects/${proj.slug}`} class="hover:text-[#B70917]">{proj.title}</a>
+            </h2>
+            <p class="mt-2.5 flex-1 text-xs leading-relaxed text-[#A3A3A3]">{proj.summary}</p>
+            <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+              <a
+                href={`/projects/${proj.slug}`}
+                class="text-xs font-bold tracking-wider text-[#F5F5F5] uppercase hover:text-[#B70917]"
+              >
+                Read Case Study &rarr;
+              </a>
+              <a
+                href={`/request-a-quote?project=${encodeURIComponent(proj.title)}`}
+                class="text-xs font-bold tracking-wider text-[#B70917] uppercase hover:underline"
+              >
+                Enquire
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Video Walkthroughs -->
+    <div class="mt-20 border-t border-white/10 pt-16">
+      <h2 class="font-display text-3xl font-bold text-[#F5F5F5] uppercase">Project Video Walkthroughs</h2>
+      <p class="mt-2 text-sm text-[#A3A3A3]">
+        NSG SHERPA, Schneider Electric Expandable Van, NTRO, Doordarshan OB, and Mobile Medical Unit footage.
+      </p>
+      <div class="mt-8">
+        <VideoShowcase />
+      </div>
+    </div>
+
+    <!-- Contextual CTA -->
+    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 bg-[#191919] p-8 sm:flex-row sm:items-center">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-[#F5F5F5] uppercase sm:text-3xl">
+          Let’s Discuss Your Next Project.
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-[#A3A3A3]">
+          Share your fleet specification or tender requirements with our Noida engineering team.
+        </p>
+      </div>
+      <a
+        href="/request-a-quote"
+        data-track="quote_click"
+        class="btn-stripe bg-[#B70917] px-6 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+      >
+        Discuss Your Project
+      </a>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.project-filter-btn');
+  const cards = document.querySelectorAll<HTMLElement>('.project-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const selected = btn.dataset.filter || 'All';
+      buttons.forEach((b) => {
+        const active = b === btn;
+        b.className = `project-filter-btn border px-4 py-2 text-xs font-semibold tracking-wider uppercase transition ${
+          active
+            ? 'border-[#B70917] bg-[#B70917] text-white'
+            : 'border-white/15 bg-[#191919] text-neutral-300 hover:border-[#B70917]'
+        }`;
+      });
+      cards.forEach((card) => {
+        card.style.display = selected === 'All' || card.dataset.category === selected ? '' : 'none';
+      });
+    });
+  });
+</script>

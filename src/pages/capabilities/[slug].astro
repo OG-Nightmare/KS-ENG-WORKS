@@ -1,0 +1,104 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { MANUFACTURING_DEPARTMENTS, SITE } from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { slug: 'engineering-design' },
+      props: {
+        title: 'CAD & Engineering Design Services',
+        metaTitle: 'Vehicle CAD & Engineering Design | KS Engineering Works',
+        metaDescription: '3D CAD vehicle layout, structural stress modelling, and axle-load distribution engineering at KS Engineering Works.',
+        deptIds: ['cad-design', 'quality-testing'],
+        imageKey: 'cadWorkstation' as const,
+      },
+    },
+    {
+      params: { slug: 'vehicle-fabrication' },
+      props: {
+        title: 'Custom Vehicle Fabrication & 2K Painting',
+        metaTitle: 'Custom Vehicle Body Fabrication | KS Engineering Works',
+        metaDescription: 'Sheet metal fabrication, structural body building, FRP moulding, 7-stage pre-treatment, and 2K automotive painting in Noida.',
+        deptIds: ['sheet-metal-structural', 'mechanical-machine', 'frp-moulding', 'painting-pretreatment'],
+        imageKey: 'facility' as const,
+      },
+    },
+    {
+      params: { slug: 'electrical-integration' },
+      props: {
+        title: 'Electrical, HVAC & RF System Integration',
+        metaTitle: 'Vehicle Electrical & RF Integration | KS Engineering Works',
+        metaDescription: 'Silent DG sets, AC/DC harnesses, copper earthing, dual-zone HVAC, and ruggedized AV/RF rack integration for special-purpose vehicles.',
+        deptIds: ['electrical-integration', 'carpentry-interiors'],
+        imageKey: 'obControlRoom' as const,
+      },
+    },
+  ];
+}
+
+const { title, metaTitle, metaDescription, deptIds, imageKey } = Astro.props;
+const departments = MANUFACTURING_DEPARTMENTS.filter((d) => deptIds.includes(d.id));
+
+const serviceSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: title,
+  provider: { '@type': 'Organization', name: SITE.name, url: SITE.url },
+  areaServed: 'IN',
+  description: metaDescription,
+};
+---
+
+<BaseLayout title={metaTitle} description={metaDescription} jsonLd={serviceSchema}>
+  <section class="border-b border-white/10 bg-[#111111] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <nav aria-label="Breadcrumb" class="text-xs text-[#A3A3A3]">
+        <a href="/" class="hover:text-white">Home</a>
+        <span class="mx-2">/</span>
+        <a href="/capabilities" class="hover:text-white">Capabilities</a>
+        <span class="mx-2">/</span>
+        <span class="text-[#B70917]">{title}</span>
+      </nav>
+      <div class="mt-6 grid items-center gap-10 lg:grid-cols-12">
+        <div class="lg:col-span-6">
+          <h1 class="font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">{title}</h1>
+          <p class="mt-4 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">{metaDescription}</p>
+          <a
+            href="/request-a-quote?vehicle=Engineering%20Design%20%26%20Custom%20Fabrication"
+            data-track="quote_click"
+            class="btn-stripe mt-8 inline-flex bg-[#B70917] px-6 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+          >
+            Discuss Your Project
+          </a>
+        </div>
+        <div class="lg:col-span-6">
+          <Picture
+            src={VEHICLE_IMAGES[imageKey]}
+            formats={['avif', 'webp']}
+            widths={[640, 960]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            alt={title}
+            loading="eager"
+            class="aspect-video w-full border border-white/10 object-cover"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2">
+      {departments.map((d) => (
+        <article class="border border-white/10 bg-[#191919] p-6">
+          <h2 class="font-display text-2xl font-bold text-white uppercase">{d.name}</h2>
+          <p class="mt-2.5 text-sm text-[#A3A3A3]">{d.summary}</p>
+          <p class="mt-4 text-xs text-neutral-400"><strong class="text-white">Expertise:</strong> {d.expertise}</p>
+          <p class="mt-1 text-xs text-neutral-400"><strong class="text-white">Applications:</strong> {d.applications}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

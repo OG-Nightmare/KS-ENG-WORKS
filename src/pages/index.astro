@@ -1,0 +1,562 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import VideoShowcase from '@/components/VideoShowcase.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+import {
+  CLIENTS,
+  ENGINEERING_PROCESS,
+  MANUFACTURING_DEPARTMENTS,
+  PROJECT_CASE_STUDIES,
+  SITE,
+  VEHICLE_CATEGORIES,
+  VERIFIED_STATS,
+} from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+
+// 16 unique photos for the 4-quadrant synchronized outward gallery
+const quadTopLeftSlides = [
+  { img: VEHICLE_IMAGES.cadWorkstation, alt: '3D CAD structural engineering workstation' },
+  { img: VEHICLE_IMAGES.facility, alt: 'Noida 10,764 sq. ft. custom fabrication plant' },
+  { img: VEHICLE_IMAGES.obControlRoom, alt: 'Outside Broadcast van multi-view control room' },
+  { img: VEHICLE_IMAGES.ambulanceInterior, alt: 'Critical-care ambulance and MMU medical interior' },
+];
+
+const quadTopRightSlides = [
+  { img: VEHICLE_IMAGES.ob, alt: 'Govt of India Doordarshan Hyderabad OB Van' },
+  { img: VEHICLE_IMAGES.dsng, alt: '4x4 DSNG satellite uplink pickup unit' },
+  { img: VEHICLE_IMAGES.obGenerated, alt: 'Custom-fabricated OB/DSNG broadcast van' },
+  { img: VEHICLE_IMAGES.medical, alt: 'Mobile Medical Unit (MMU) field deployment' },
+];
+
+const quadBottomLeftSlides = [
+  { img: VEHICLE_IMAGES.expandable, alt: 'Tata Ultra exhibition and display truck' },
+  { img: VEHICLE_IMAGES.expandableGenerated, alt: 'Hydraulic expandable mobile showroom stage' },
+  { img: VEHICLE_IMAGES.medicalGenerated, alt: 'Custom Mobile Medical Unit diagnostic clinic' },
+  { img: VEHICLE_IMAGES.armored, alt: 'Matte olive tactical SatCom SUV conversion' },
+];
+
+const quadBottomRightSlides = [
+  { img: VEHICLE_IMAGES.nsgHero, alt: 'NSG tactical armored utility trucks in dusk formation' },
+  { img: VEHICLE_IMAGES.nsgConvoy, alt: 'NSG armored command truck on highway convoy' },
+  { img: VEHICLE_IMAGES.nsgHangar, alt: 'NSG tactical intervention vehicle in defense hangar' },
+  { img: VEHICLE_IMAGES.nsgProvingGround, alt: 'Armored tactical communication vehicle on proving ground' },
+];
+
+const qaChecks = [
+  { title: '7-Stage Pre-Treatment & 2K Finish', detail: 'Phosphating, chromatisation, sand blasting, zinc spray, and oven-baked 2K exterior coat.' },
+  { title: 'High-Pressure Rain-Chamber Testing', detail: 'Every finished body is water-tested across roof masts, awnings, doors, and cable glands.' },
+  { title: 'Electrical & Copper Earthing Validation', detail: 'Load-tested DG sets, pure sine-wave UPS, AC/DC harnesses, and dedicated grounding.' },
+  { title: 'Axle-Load & Thermal Conditioning Checks', detail: 'Balanced weight distribution and HVAC cooling verification for extreme Indian climates.' },
+];
+---
+
+<BaseLayout
+  title="Special Purpose Vehicle Manufacturer in India | KS Engineering Works"
+  description="KS Engineering Works provides custom vehicle fabrication, specialised vehicle manufacturing and engineering solutions for industrial, broadcasting, healthcare and institutional applications."
+>
+  <!-- 2. Cinematic Hero Section (Retained 4-Scene NSG Montage + Clipped Parallax) -->
+  <section class="relative isolate flex min-h-[88vh] items-center justify-center overflow-hidden bg-[#111111] text-center text-[#F5F5F5]" data-parallax="0.18">
+    <div class="absolute inset-0 -z-10 overflow-hidden">
+      <div class="parallax-media" data-parallax-img>
+        <div class="montage-slide montage-slide-1">
+          <Picture
+            src={VEHICLE_IMAGES.nsgHero}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1600]}
+            sizes="100vw"
+            alt="Matte black National Security Guard (NSG) tactical armored utility trucks in dusk formation"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+            class="h-full w-full object-cover object-center opacity-75"
+          />
+        </div>
+        <div class="montage-slide montage-slide-2">
+          <Picture
+            src={VEHICLE_IMAGES.nsgConvoy}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1600]}
+            sizes="100vw"
+            alt="NSG armored tactical command truck in twilight highway convoy"
+            loading="eager"
+            decoding="async"
+            class="h-full w-full object-cover object-center opacity-75"
+          />
+        </div>
+        <div class="montage-slide montage-slide-3">
+          <Picture
+            src={VEHICLE_IMAGES.nsgHangar}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1600]}
+            sizes="100vw"
+            alt="NSG tactical intervention vehicle inside defense hangar"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover object-center opacity-75"
+          />
+        </div>
+        <div class="montage-slide montage-slide-4">
+          <Picture
+            src={VEHICLE_IMAGES.nsgProvingGround}
+            formats={['avif', 'webp']}
+            widths={[768, 1280, 1600]}
+            sizes="100vw"
+            alt="Heavy-duty armored tactical communication vehicle on proving ground"
+            loading="lazy"
+            decoding="async"
+            class="h-full w-full object-cover object-center opacity-75"
+          />
+        </div>
+      </div>
+      <div
+        class="absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(17,17,17,0.35) 20%, #111111 96%);"
+        aria-hidden="true"
+      ></div>
+    </div>
+
+    <div class="mx-auto max-w-5xl px-4 py-24 sm:px-6 sm:py-32 lg:px-8">
+      <h1
+        class="font-display text-5xl font-bold tracking-wider text-white uppercase sm:text-6xl lg:text-7xl"
+        style="text-shadow: 2px 2px 19px #000000;"
+      >
+        ENGINEERED FOR THE MISSION
+      </h1>
+      <p class="mx-auto mt-8 max-w-2xl text-sm leading-relaxed font-medium text-neutral-200 sm:text-base">
+        End-to-end engineering, custom vehicle fabrication, and turnkey system integration for India’s broadcasters, healthcare missions, defence forces, and enterprises.
+      </p>
+      <div class="mt-10 flex flex-wrap justify-center gap-4">
+        <a
+          href="/request-a-quote"
+          data-track="quote_click"
+          class="btn-stripe bg-[#B70917] px-8 py-4 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+        >
+          Request a Quote
+        </a>
+        <a
+          href="/solutions"
+          class="border border-white/25 bg-black/50 px-8 py-4 text-xs font-bold tracking-[0.2em] text-white uppercase backdrop-blur-sm transition hover:border-[#B70917]"
+        >
+          Explore Solutions
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Trusted Clients and Organisations (Monochromatic Marquee) -->
+  <section class="border-y border-white/10 bg-[#191919] py-10">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <h2 class="text-center font-display text-xl font-bold tracking-widest text-[#F5F5F5] uppercase sm:text-2xl">
+        Trusted by Leading Institutions and Organisations
+      </h2>
+    </div>
+    <div class="marquee-wrap mt-6 overflow-hidden">
+      <div class="marquee-track flex items-center gap-4 px-4">
+        {[...CLIENTS, ...CLIENTS].map((client) => (
+          <span class="shrink-0 border border-white/10 bg-[#111111] px-5 py-2.5 text-xs font-semibold tracking-wider text-[#A3A3A3] uppercase grayscale transition hover:border-[#B70917] hover:text-white hover:grayscale-0">
+            {client}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Verified Engineering Statistics (Animated Counters on Viewport Entry) -->
+  <section class="engineering-grid border-b border-white/10 bg-[#111111] py-14">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-2 divide-y divide-white/10 border border-white/10 bg-[#191919]/80 sm:grid-cols-4 sm:divide-x sm:divide-y-0">
+        {VERIFIED_STATS.map((stat) => (
+          <div class="p-6 sm:p-8">
+            <div class="font-display text-4xl font-bold text-[#F5F5F5] sm:text-5xl">
+              <span class="stat-counter" data-target={stat.value}>0</span><span class="text-[#B70917]">{stat.suffix}</span>
+            </div>
+            <div class="mt-2 text-xs font-medium tracking-wider text-[#A3A3A3] uppercase">
+              {stat.label}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Capabilities & Engineering Execution Band (Post-Factory Stats) -->
+  <section aria-label="Manufacturing Capabilities Overview">
+    <div class="bg-[#C50A0A] py-16 text-white sm:py-24">
+      <div class="mx-auto grid max-w-7xl items-start gap-12 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div data-reveal="up" class="lg:col-span-5">
+          <h2 class="font-display text-4xl leading-[0.95] font-bold uppercase sm:text-5xl lg:text-6xl">
+            <span class="block" style="color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);">
+              Unrivaled in Design
+            </span>
+            <span class="mt-1 block text-white">
+              Unstoppable in<br />Execution
+            </span>
+          </h2>
+        </div>
+
+        <div data-reveal="up" class="lg:col-span-7">
+          <h3 class="font-display text-2xl font-bold tracking-wide text-white uppercase sm:text-3xl">
+            Our Capabilities
+          </h3>
+          <div class="mt-8 grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">CAD &amp; 3D Engineering</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Structural, aerodynamic &amp; axle-load modelling</p>
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">Sheet Metal &amp; Fabrication</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Reinforced MS &amp; aluminium superstructures</p>
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">FRP &amp; Pattern Moulding</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Seamless anti-microbial &amp; aerodynamic shells</p>
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">7-Stage Pre-Treatment</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Phosphating, chromatisation &amp; zinc spray</p>
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">2K Automotive Paint Booth</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Oven-baked high-durability exterior finish</p>
+            </div>
+            <div>
+              <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">Electrical, HVAC &amp; Rain Test</h4>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Silent DG, copper earthing &amp; water-seal checks</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-b border-white/10 bg-[#141414] py-16 sm:py-20">
+      <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+        <div data-reveal="up" class="lg:col-span-6">
+          <p class="font-display text-4xl leading-[0.95] font-bold uppercase sm:text-5xl">
+            <span class="block text-white">Overcome the</span>
+            <span class="text-hollow-light mt-1 block">Impossible</span>
+          </p>
+        </div>
+        <div data-reveal="up" class="lg:col-span-6">
+          <p class="max-w-xl text-sm leading-relaxed text-neutral-300">
+            Led by {SITE.promoter}, KS Engineering Works houses 9 specialized shops under one roof—trusted by NSG, NTRO, Doordarshan, Delhi Police, IIT Roorkee, and Schneider Electric.
+          </p>
+          <div class="mt-7">
+            <a
+              href="/about"
+              class="btn-stripe inline-flex items-center bg-[#0B0B0B] px-7 py-3.5 text-xs font-bold tracking-[0.18em] text-white uppercase hover:bg-[#191919]"
+            >
+              Learn More
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Retained 2x2 Synchronized Outward Photo Sliders (16 Unique Photos) -->
+  <section aria-label="Build Gallery Showcase" class="grid grid-cols-1 bg-black md:h-[104vh] md:grid-cols-2 md:grid-rows-2">
+    <div class="slider-panel relative h-[48vh] w-full overflow-hidden border-r border-b border-white/10 bg-black md:h-full">
+      <div class="slider-track-tl">
+        {[...quadTopLeftSlides, quadTopLeftSlides[0]].map((slide) => (
+          <div class="h-full w-1/5 shrink-0">
+            <Picture src={slide.img} formats={['avif', 'webp']} widths={[480, 768]} sizes="(max-width: 768px) 100vw, 50vw" alt={slide.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="slider-panel relative h-[48vh] w-full overflow-hidden border-b border-white/10 bg-black md:h-full">
+      <div class="slider-track-tr">
+        {[...quadTopRightSlides, quadTopRightSlides[0]].map((slide) => (
+          <div class="h-1/5 w-full shrink-0">
+            <Picture src={slide.img} formats={['avif', 'webp']} widths={[480, 768]} sizes="(max-width: 768px) 100vw, 50vw" alt={slide.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="slider-panel relative h-[48vh] w-full overflow-hidden border-r border-white/10 bg-black md:h-full">
+      <div class="slider-track-bl">
+        {[...quadBottomLeftSlides, quadBottomLeftSlides[0]].map((slide) => (
+          <div class="h-1/5 w-full shrink-0">
+            <Picture src={slide.img} formats={['avif', 'webp']} widths={[480, 768]} sizes="(max-width: 768px) 100vw, 50vw" alt={slide.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="slider-panel relative h-[48vh] w-full overflow-hidden bg-black md:h-full">
+      <div class="slider-track-br">
+        {[...quadBottomRightSlides, quadBottomRightSlides[0]].map((slide) => (
+          <div class="h-full w-1/5 shrink-0">
+            <Picture src={slide.img} formats={['avif', 'webp']} widths={[480, 768]} sizes="(max-width: 768px) 100vw, 50vw" alt={slide.alt} loading="lazy" decoding="async" class="h-full w-full object-cover" />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Manufacturing Capabilities & Infrastructure (Editorial Layout, Restrained Red Accents) -->
+  <section class="bg-[#111111] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="grid items-center gap-10 lg:grid-cols-12">
+        <div data-reveal="left" class="lg:col-span-5">
+          <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Noida Infrastructure</span>
+          <h2 class="mt-2 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+            9 In-House Manufacturing Departments
+          </h2>
+          <p class="mt-4 text-sm leading-relaxed text-[#A3A3A3]">
+            Inside our 10,764 sq. ft. Noida facility, structural metalworking, FRP moulding, 7-stage chemical pre-treatment, 2K painting, electrical integration, and rain-chamber validation run under unified engineering supervision.
+          </p>
+          <a href="/capabilities" class="btn-stripe mt-6 inline-flex bg-[#191919] px-6 py-3 text-xs font-bold tracking-wider text-white uppercase hover:bg-black">
+            Explore Manufacturing Capabilities
+          </a>
+        </div>
+        <div data-reveal="right" class="relative aspect-video overflow-hidden border border-white/10 bg-black lg:col-span-7" data-parallax="0.14">
+          <Picture
+            src={VEHICLE_IMAGES.facility}
+            formats={['avif', 'webp']}
+            widths={[640, 960]}
+            sizes="(max-width: 1024px) 100vw, 58vw"
+            alt="KS Engineering Works 10,764 sq. ft. custom vehicle fabrication facility in Noida"
+            loading="lazy"
+            decoding="async"
+            data-parallax-img
+            class="parallax-media"
+          />
+        </div>
+      </div>
+
+      <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {MANUFACTURING_DEPARTMENTS.map((dept) => (
+          <div class="border border-white/10 bg-[#191919] p-5 transition hover:border-[#B70917]">
+            <h3 class="font-display text-lg font-bold text-[#F5F5F5] uppercase">{dept.name}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#A3A3A3]">{dept.summary}</p>
+            <p class="mt-3 border-t border-white/10 pt-2.5 text-[11px] text-neutral-400">
+              <strong class="text-white">Applications:</strong> {dept.applications}
+            </p>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-10 flex flex-col items-start justify-between gap-4 border border-white/10 bg-[#191919] p-6 sm:flex-row sm:items-center">
+        <div>
+          <h3 class="font-display text-2xl font-bold text-white uppercase">Have a Complex Engineering Requirement?</h3>
+          <p class="mt-1 text-xs text-[#A3A3A3]">Consult directly with our CAD and systems integration leads.</p>
+        </div>
+        <a href="/request-a-quote?vehicle=Engineering%20Design%20%26%20Custom%20Fabrication" data-track="quote_click" class="btn-stripe bg-[#B70917] px-6 py-3 text-xs font-bold tracking-wider text-white uppercase hover:bg-[#990713]">
+          Talk to Our Engineering Team
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Engineering Process ("From Concept to Deployment" Interactive Timeline) -->
+  <section class="engineering-grid border-y border-white/10 bg-[#191919] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal="up" class="max-w-2xl">
+        <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">7-Stage Workflow</span>
+        <h2 class="mt-2 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+          From Concept to Deployment
+        </h2>
+      </div>
+
+      <!-- Desktop Horizontal Staggered / Mobile Vertical Timeline -->
+      <div class="mt-10 grid gap-4 border-l-2 border-[#B70917] pl-5 md:grid-cols-4 md:border-l-0 md:border-t-2 md:pl-0 md:pt-6 lg:grid-cols-7">
+        {ENGINEERING_PROCESS.map((item, idx) => (
+          <div data-reveal="up" style={`transition-delay: ${idx * 60}ms;`} class="relative border border-white/10 bg-[#111111] p-4 transition hover:border-[#B70917]">
+            <span class="font-display text-2xl font-bold text-[#B70917]">{item.step}</span>
+            <h3 class="mt-1.5 font-display text-base font-bold text-[#F5F5F5] uppercase">{item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">{item.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Project Walkthroughs (All 5 YouTube & Vimeo Videos) -->
+  <section class="bg-[#111111] py-16 sm:py-24">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div data-reveal="up" class="mb-10 flex flex-col justify-between gap-4 border-b border-white/10 pb-6 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Field Footage</span>
+          <h2 class="mt-1.5 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+            Project Walkthroughs
+          </h2>
+        </div>
+        <p class="max-w-md text-xs text-[#A3A3A3]">
+          Click any card to stream verified build footage on demand without slowing page load.
+        </p>
+      </div>
+      <VideoShowcase />
+    </div>
+  </section>
+
+  <!-- 10. Quality Assurance & Verified Processes (No Fake Badges) -->
+  <section class="border-y border-white/10 bg-[#191919] py-16">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <div class="max-w-2xl">
+        <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Validation &amp; Standards</span>
+        <h2 class="mt-2 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+          Quality Assurance &amp; Testing Protocols
+        </h2>
+        <p class="mt-3 text-sm text-[#A3A3A3]">
+          Every vehicle undergoes documented structural, chemical, electrical, and water-ingress verification inside our Noida facility before handover.
+        </p>
+      </div>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {qaChecks.map((qa) => (
+          <div class="border-l-2 border-[#B70917] bg-[#111111] p-5">
+            <h3 class="font-display text-lg font-bold text-white uppercase">{qa.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#A3A3A3]">{qa.detail}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 & 12. About KS Engineering Works + Corporate Brochure Download -->
+  <section class="bg-[#111111] py-16 sm:py-20">
+    <div class="mx-auto grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-12 lg:px-8">
+      <div class="lg:col-span-7">
+        <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Company Profile</span>
+        <h2 class="mt-2 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+          About KS Engineering Works
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+          Guided by <strong class="text-white">{SITE.promoter}</strong>, KS Engineering Works serves India’s leading broadcasting networks, defence forces, healthcare NGOs, and corporate enterprises from Karol Bagh, New Delhi and our 10,764 sq. ft. manufacturing plant in Noida, UP.
+        </p>
+        <div class="mt-7 flex flex-wrap gap-4">
+          <a href="/about" class="border border-white/20 px-6 py-3 text-xs font-bold tracking-wider text-white uppercase hover:border-[#B70917]">
+            Read Company Profile
+          </a>
+          <a href="/request-a-quote?vehicle=Engineering%20Design%20%26%20Custom%20Fabrication" class="btn-stripe bg-[#191919] px-6 py-3 text-xs font-bold tracking-wider text-white uppercase hover:bg-black">
+            Request Corporate Brochure
+          </a>
+        </div>
+      </div>
+      <div class="border border-white/10 bg-[#191919] p-6 lg:col-span-5">
+        <h3 class="font-display text-xl font-bold text-white uppercase">Partner With an Experienced Engineering Team.</h3>
+        <p class="mt-2 text-xs leading-relaxed text-[#A3A3A3]">
+          Registered Office: {SITE.officeAddress}<br />
+          Manufacturing Plant: {SITE.factoryAddress}
+        </p>
+        <a href="/contact" class="mt-5 inline-flex text-xs font-bold tracking-wider text-[#B70917] uppercase hover:underline">
+          View Locations &amp; Directions &rarr;
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13. Project Enquiry Section -->
+  <section id="enquiry" class="border-t border-white/10 bg-[#191919] py-16 sm:py-24">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <div class="text-center">
+        <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Start a Consultation</span>
+        <h2 class="mt-2 font-display text-3xl font-bold text-[#F5F5F5] uppercase sm:text-4xl">
+          Discuss Your Project Requirement
+        </h2>
+        <p class="mt-2 text-sm text-[#A3A3A3]">
+          Submit your vehicle specification below to receive a unique enquiry reference ID.
+        </p>
+      </div>
+      <div class="mt-10 border border-white/10 bg-[#111111] p-6 sm:p-8">
+        <EnquiryForm originPage="/" compact={true} />
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Animated Number Counters
+  const counters = document.querySelectorAll<HTMLElement>('.stat-counter');
+  const runCounter = (el: HTMLElement) => {
+    const target = Number(el.dataset.target || '0');
+    if (reducedMotion || target <= 0) {
+      el.textContent = target.toLocaleString('en-IN');
+      return;
+    }
+    const duration = 900;
+    const start = performance.now();
+    const step = (now: number) => {
+      const progress = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = Math.round(target * eased).toLocaleString('en-IN');
+      if (progress < 1) requestAnimationFrame(step);
+    };
+    requestAnimationFrame(step);
+  };
+
+  const counterObserver = new IntersectionObserver(
+    (entries, obs) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          runCounter(entry.target as HTMLElement);
+          obs.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.2 }
+  );
+  counters.forEach((c) => counterObserver.observe(c));
+
+  if (!reducedMotion) {
+    // Scroll Reveals
+    const revealTargets = document.querySelectorAll<HTMLElement>('[data-reveal]');
+    const revealObserver = new IntersectionObserver(
+      (entries, obs) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            obs.unobserve(entry.target);
+          }
+        }
+      },
+      { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+    );
+    revealTargets.forEach((el) => revealObserver.observe(el));
+
+    // Clipped-window GPU parallax
+    const parallaxContainers = Array.from(document.querySelectorAll<HTMLElement>('[data-parallax]'));
+    const active = new Set<HTMLElement>();
+    let ticking = false;
+
+    const updateParallax = () => {
+      ticking = false;
+      const vh = window.innerHeight || 1;
+      for (const el of active) {
+        const img = el.querySelector<HTMLElement>('[data-parallax-img]');
+        if (!img) continue;
+        const speed = Number(el.dataset.parallax) || 0.15;
+        const rect = el.getBoundingClientRect();
+        const progress = (vh / 2 - (rect.top + rect.height / 2)) / (vh / 2 + rect.height / 2);
+        const maxShift = rect.height * 0.12;
+        const offset = Math.max(-maxShift, Math.min(maxShift, progress * rect.height * speed));
+        img.style.transform = `translate3d(0, ${offset.toFixed(1)}px, 0)`;
+      }
+    };
+
+    const onScroll = () => {
+      if (!ticking && active.size > 0) {
+        ticking = true;
+        requestAnimationFrame(updateParallax);
+      }
+    };
+
+    const parallaxObserver = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          const el = entry.target as HTMLElement;
+          if (entry.isIntersecting) active.add(el);
+          else active.delete(el);
+        }
+        onScroll();
+      },
+      { rootMargin: '100px 0px' }
+    );
+
+    parallaxContainers.forEach((el) => parallaxObserver.observe(el));
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+  }
+</script>

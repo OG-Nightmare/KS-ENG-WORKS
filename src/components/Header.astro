@@ -1,0 +1,169 @@
+---
+import { MANUFACTURING_DEPARTMENTS, SITE, VEHICLE_CATEGORIES } from '@/data/site';
+
+const currentPath = Astro.url.pathname;
+---
+
+<header class="sticky top-0 z-50 border-b border-white/10 bg-[#111111]/95 text-[#F5F5F5] backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
+    <a href="/" class="group flex min-w-0 items-center gap-3" aria-label="KS Engineering Works Home">
+      <svg class="h-10 w-10 shrink-0 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#0B0B0D" stroke="#3F3F46" stroke-width="2"/>
+        <polygon points="32,16 45,27 45,45 19,45 19,27" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="miter"/>
+      </svg>
+      <div class="min-w-0">
+        <span class="block truncate font-display text-lg font-bold tracking-wider text-white uppercase sm:text-xl">
+          KS ENGINEERING WORKS
+        </span>
+        <span class="hidden text-[10px] font-medium tracking-[0.2em] text-[#A3A3A3] uppercase sm:block">
+          Special-Purpose Vehicle Engineering
+        </span>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <nav class="hidden items-center gap-6 lg:flex" aria-label="Primary Navigation">
+      <a
+        href="/"
+        class={`text-xs font-semibold tracking-wider uppercase transition ${
+          currentPath === '/' ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+        }`}
+      >
+        Home
+      </a>
+
+      <!-- Solutions Dropdown -->
+      <div class="group relative">
+        <a
+          href="/solutions"
+          class={`inline-flex items-center gap-1 py-2 text-xs font-semibold tracking-wider uppercase transition ${
+            currentPath.startsWith('/solutions') ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+          }`}
+        >
+          <span>Solutions</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <div class="invisible absolute left-0 top-full w-72 border border-white/15 bg-[#111111] p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          {VEHICLE_CATEGORIES.map((cat) => (
+            <a
+              href={`/solutions/${cat.slug}`}
+              class="block border-l-2 border-transparent px-3 py-2 text-xs font-medium text-neutral-200 transition hover:border-[#B70917] hover:bg-[#191919] hover:text-white"
+            >
+              {cat.title}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <!-- Capabilities Dropdown -->
+      <div class="group relative">
+        <a
+          href="/capabilities"
+          class={`inline-flex items-center gap-1 py-2 text-xs font-semibold tracking-wider uppercase transition ${
+            currentPath.startsWith('/capabilities') ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+          }`}
+        >
+          <span>Manufacturing Capabilities</span>
+          <svg class="h-3.5 w-3.5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+            <path fill-rule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clip-rule="evenodd" />
+          </svg>
+        </a>
+        <div class="invisible absolute left-0 top-full w-72 border border-white/15 bg-[#111111] p-2 opacity-0 shadow-2xl transition-all group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100">
+          <a href="/capabilities/engineering-design" class="block border-l-2 border-transparent px-3 py-2 text-xs font-medium text-neutral-200 hover:border-[#B70917] hover:bg-[#191919] hover:text-white">
+            CAD &amp; Engineering Design
+          </a>
+          <a href="/capabilities/vehicle-fabrication" class="block border-l-2 border-transparent px-3 py-2 text-xs font-medium text-neutral-200 hover:border-[#B70917] hover:bg-[#191919] hover:text-white">
+            Vehicle Fabrication &amp; 2K Paint
+          </a>
+          <a href="/capabilities/electrical-integration" class="block border-l-2 border-transparent px-3 py-2 text-xs font-medium text-neutral-200 hover:border-[#B70917] hover:bg-[#191919] hover:text-white">
+            Electrical, HVAC &amp; RF Integration
+          </a>
+          <div class="mt-1 border-t border-white/10 pt-1">
+            <a href="/capabilities" class="block px-3 py-1.5 text-[11px] font-semibold text-[#B70917] uppercase hover:underline">
+              All {MANUFACTURING_DEPARTMENTS.length} Departments &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <a
+        href="/projects"
+        class={`text-xs font-semibold tracking-wider uppercase transition ${
+          currentPath.startsWith('/projects') ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+        }`}
+      >
+        Projects
+      </a>
+      <a
+        href="/about"
+        class={`text-xs font-semibold tracking-wider uppercase transition ${
+          currentPath.startsWith('/about') ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+        }`}
+      >
+        About Us
+      </a>
+      <a
+        href="/contact"
+        class={`text-xs font-semibold tracking-wider uppercase transition ${
+          currentPath.startsWith('/contact') ? 'text-[#B70917]' : 'text-[#F5F5F5] hover:text-[#B70917]'
+        }`}
+      >
+        Contact
+      </a>
+    </nav>
+
+    <div class="flex items-center gap-3">
+      <a
+        href="/request-a-quote"
+        data-track="quote_click"
+        class="hidden bg-[#B70917] px-5 py-2.5 text-xs font-bold tracking-wider text-white uppercase transition hover:bg-[#990713] sm:inline-flex"
+      >
+        Request a Quote
+      </a>
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex items-center justify-center border border-white/20 p-2 text-neutral-200 hover:border-[#B70917] hover:text-white lg:hidden"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Navigation Drawer -->
+  <div id="mobile-menu" class="hidden border-t border-white/10 bg-[#111111] px-4 py-4 lg:hidden">
+    <nav class="flex flex-col gap-2" aria-label="Mobile Navigation">
+      <a href="/" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Home</a>
+      <a href="/solutions" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Solutions</a>
+      <a href="/capabilities" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Manufacturing Capabilities</a>
+      <a href="/projects" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Projects</a>
+      <a href="/knowledge" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Knowledge Centre</a>
+      <a href="/about" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">About Us</a>
+      <a href="/contact" class="px-3 py-2 text-xs font-semibold tracking-wider text-neutral-200 uppercase hover:text-[#B70917]">Contact</a>
+      <a
+        href="/request-a-quote"
+        data-track="quote_click"
+        class="mt-2 inline-flex justify-center bg-[#B70917] px-5 py-3 text-xs font-bold tracking-wider text-white uppercase"
+      >
+        Request a Quote
+      </a>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const btn = document.getElementById('mobile-menu-btn');
+  const menu = document.getElementById('mobile-menu');
+  btn?.addEventListener('click', () => {
+    const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+    btn.setAttribute('aria-expanded', String(!isExpanded));
+    menu?.classList.toggle('hidden');
+  });
+</script>

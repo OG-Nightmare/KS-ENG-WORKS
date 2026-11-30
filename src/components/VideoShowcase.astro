@@ -1,0 +1,90 @@
+---
+import { Picture } from 'astro:assets';
+import { PROJECT_VIDEOS } from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+---
+
+<div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+  {PROJECT_VIDEOS.map((video, index) => (
+    <article
+      data-reveal="up"
+      style={`transition-delay: ${index * 70}ms;`}
+      class={`group relative flex flex-col overflow-hidden border border-white/10 bg-[#191919] transition hover:border-[#B70917] ${
+        index === 0 ? 'md:col-span-2 lg:col-span-2' : ''
+      }`}
+    >
+      <div
+        class="video-facade relative aspect-video w-full overflow-hidden bg-black"
+        data-embed-url={video.embedUrl}
+        data-video-title={video.title}
+      >
+        <Picture
+          src={VEHICLE_IMAGES[video.posterKey]}
+          formats={['avif', 'webp']}
+          widths={[480, 800]}
+          sizes={index === 0 ? '(max-width: 1024px) 100vw, 66vw' : '(max-width: 768px) 100vw, 33vw'}
+          alt={`${video.title} video preview`}
+          loading="lazy"
+          decoding="async"
+          class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-90"
+        />
+        <div
+          class="pointer-events-none absolute inset-0 bg-gradient-to-t from-[#191919] via-black/25 to-transparent"
+          aria-hidden="true"
+        ></div>
+
+        <button
+          type="button"
+          class="play-btn absolute inset-0 flex flex-col items-center justify-center gap-3 text-white focus:outline-none"
+          aria-label={`Play video: ${video.title}`}
+        >
+          <span class="flex h-16 w-16 items-center justify-center rounded-full border-2 border-white/40 bg-black/40 p-1.5 backdrop-blur-sm transition duration-300 group-hover:scale-110 group-hover:border-[#B70917]">
+            <span class="flex h-full w-full items-center justify-center rounded-full bg-[#B70917] shadow-lg transition group-hover:bg-[#990713]">
+              <svg class="ml-0.5 h-5 w-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+            </span>
+          </span>
+        </button>
+
+        <div class="pointer-events-none absolute top-3.5 left-3.5">
+          <span class="bg-[#B70917] px-2.5 py-1 text-[10px] font-semibold tracking-wider text-white uppercase">
+            {video.category}
+          </span>
+        </div>
+      </div>
+
+      <div class="flex flex-1 flex-col border-t border-white/10 p-5">
+        <span class="text-[11px] font-semibold tracking-wider text-[#B70917] uppercase">{video.client}</span>
+        <h3 class="mt-1.5 font-display text-xl font-bold text-[#F5F5F5] uppercase">{video.title}</h3>
+        <p class="mt-1.5 flex-1 text-xs leading-relaxed text-[#A3A3A3]">{video.description}</p>
+        <div class="mt-4 h-1 w-10 bg-[#B70917]" aria-hidden="true"></div>
+      </div>
+    </article>
+  ))}
+</div>
+
+<script>
+  import { trackEvent } from '@/lib/analytics';
+
+  document.querySelectorAll<HTMLElement>('.video-facade').forEach((wrapper) => {
+    const btn = wrapper.querySelector<HTMLButtonElement>('.play-btn');
+    btn?.addEventListener('click', () => {
+      const url = wrapper.dataset.embedUrl;
+      const title = wrapper.dataset.videoTitle || 'Project Video';
+      if (!url) return;
+
+      trackEvent('video_play', { video_title: title });
+
+      const iframe = document.createElement('iframe');
+      iframe.src = url;
+      iframe.title = title;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.className = 'absolute inset-0 h-full w-full border-0';
+
+      wrapper.innerHTML = '';
+      wrapper.appendChild(iframe);
+    });
+  });
+</script>

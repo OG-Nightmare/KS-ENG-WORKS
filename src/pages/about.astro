@@ -1,0 +1,138 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { CLIENTS, MANUFACTURING_DEPARTMENTS, SITE, VERIFIED_STATS } from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+---
+
+<BaseLayout
+  title="About KS Engineering Works | Special-Purpose Vehicle Manufacturer"
+  description="Led by Mr. Kuljit Singh, KS Engineering Works operates a 10,764 sq. ft. vehicle manufacturing facility in Noida with 9 specialized departments serving India’s broadcasters, healthcare missions, and defence agencies."
+>
+  <section class="border-b border-white/10 bg-[#111111] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Company Profile</span>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">
+        About KS Engineering Works
+      </h1>
+      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        Headquartered in New Delhi with a 10,764 sq. ft. manufacturing facility in Noida, Uttar Pradesh, KS Engineering Works is an end-to-end engineering, custom fabrication, and system integration partner for special-purpose utility vehicles.
+      </p>
+    </div>
+  </section>
+
+  <!-- Verified Metrics -->
+  <section class="border-b border-white/10 bg-[#191919] py-10">
+    <div class="mx-auto grid max-w-7xl grid-cols-2 gap-6 px-4 sm:px-6 lg:grid-cols-4 lg:px-8">
+      {VERIFIED_STATS.map((s) => (
+        <div class="border-l-2 border-[#B70917] pl-4">
+          <div class="font-display text-3xl font-bold text-white sm:text-4xl">{s.value.toLocaleString('en-IN')}{s.suffix}</div>
+          <div class="mt-1 text-xs font-medium tracking-wider text-[#A3A3A3] uppercase">{s.label}</div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-12">
+      <div class="space-y-4 lg:col-span-6">
+        <h2 class="font-display text-3xl font-bold text-[#F5F5F5] uppercase">
+          Leadership &amp; Engineering Philosophy
+        </h2>
+        <p class="text-sm leading-relaxed text-[#A3A3A3]">
+          Promoted and guided by <strong class="text-white">{SITE.promoter}</strong>, KS Engineering Works operates as a turnkey manufacturer, exporter, and supplier of OB/DSNG Vans, Communication Vans, Mobile Medical Units, Expandable Exhibition Vans, Cash Vans, and Bulletproof Vehicles.
+        </p>
+        <p class="text-sm leading-relaxed text-[#A3A3A3]">
+          Every project begins in our Computer-Aided Design (CAD) department with 3D structural, aerodynamic, and ergonomic modelling—ensuring payload balance before sheet-metal fabrication, 7-stage chemical pre-treatment, 2K painting, electrical integration, and high-pressure rain testing.
+        </p>
+
+        <div class="grid gap-4 pt-4 sm:grid-cols-2">
+          <div class="border border-white/10 bg-[#191919] p-4">
+            <h3 class="font-display text-lg font-bold text-white uppercase">Mission</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">
+              Deliver mission-ready special-purpose vehicles engineered to withstand demanding Indian operational environments.
+            </p>
+          </div>
+          <div class="border border-white/10 bg-[#191919] p-4">
+            <h3 class="font-display text-lg font-bold text-white uppercase">Quality Commitment</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[#A3A3A3]">
+              Strict multi-stage surface treatment, copper earthing validation, thermal conditioning, and 100% rain testing.
+            </p>
+          </div>
+        </div>
+
+        <div class="pt-4">
+          {SITE.brochureAvailable ? (
+            <a href="/ks-engineering-works-profile.pdf" download class="btn-stripe inline-flex bg-[#B70917] px-6 py-3 text-xs font-bold tracking-wider text-white uppercase">
+              Download Company Profile
+            </a>
+          ) : (
+            <a
+              href="/request-a-quote?vehicle=Engineering%20Design%20%26%20Custom%20Fabrication"
+              class="btn-stripe inline-flex items-center gap-3 bg-[#191919] px-6 py-3.5 text-xs font-bold tracking-wider text-white uppercase hover:bg-black"
+            >
+              <span>Request Company Profile &amp; Capabilities Deck</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          )}
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <Picture
+          src={VEHICLE_IMAGES.facility}
+          formats={['avif', 'webp']}
+          widths={[640, 960]}
+          sizes="(max-width: 1024px) 100vw, 50vw"
+          alt="KS Engineering Works 10,764 sq. ft. vehicle manufacturing plant in Noida"
+          loading="lazy"
+          class="aspect-video w-full border border-white/10 object-cover"
+        />
+      </div>
+    </div>
+
+    <!-- In-House Departments -->
+    <div class="mt-20 border-t border-white/10 pt-16">
+      <h2 class="font-display text-3xl font-bold text-[#F5F5F5] uppercase">9 Specialized Manufacturing Departments</h2>
+      <div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        {MANUFACTURING_DEPARTMENTS.map((d) => (
+          <div class="border border-white/10 bg-[#191919] p-5">
+            <h3 class="font-display text-lg font-bold text-white uppercase">{d.name}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[#A3A3A3]">{d.summary}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Verified Client Directory -->
+    <div class="mt-20 border-t border-white/10 pt-16">
+      <h2 class="font-display text-3xl font-bold text-[#F5F5F5] uppercase">Organisations Served</h2>
+      <div class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        {CLIENTS.map((client) => (
+          <div class="border border-white/10 bg-[#191919] px-3.5 py-2.5 text-center text-xs font-semibold text-neutral-300">
+            {client}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <!-- Contextual CTA -->
+    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 bg-[#191919] p-8 sm:flex-row sm:items-center">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-[#F5F5F5] uppercase sm:text-3xl">
+          Partner With an Experienced Engineering Team.
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-[#A3A3A3]">
+          Discuss your vehicle requirement or arrange a technical consultation with our Noida facility team.
+        </p>
+      </div>
+      <a
+        href="/request-a-quote"
+        data-track="quote_click"
+        class="btn-stripe bg-[#B70917] px-6 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+      >
+        Talk to Our Engineering Team
+      </a>
+    </div>
+  </section>
+</BaseLayout>

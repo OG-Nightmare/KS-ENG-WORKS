@@ -1,0 +1,94 @@
+---
+import { SITE, VEHICLE_CATEGORIES } from '@/data/site';
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-white/10 bg-[#111111] text-[#A3A3A3]">
+  <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
+      <!-- Brand & Locations -->
+      <div>
+        <div class="flex items-center gap-3">
+          <svg class="h-9 w-9 shrink-0" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#0B0B0D" stroke="#3F3F46" stroke-width="2"/>
+            <polygon points="32,16 45,27 45,45 19,45 19,27" fill="none" stroke="#FFFFFF" stroke-width="5.5" stroke-linejoin="miter"/>
+          </svg>
+          <span class="font-display text-lg font-bold tracking-wider text-[#F5F5F5] uppercase">
+            KS ENGINEERING WORKS
+          </span>
+        </div>
+        <p class="mt-4 text-xs leading-relaxed text-[#A3A3A3]">
+          End-to-end engineering, custom vehicle fabrication, and turnkey systems integration for broadcasting, healthcare, defence, and enterprise deployments.
+        </p>
+        <p class="mt-4 text-xs text-neutral-400">
+          <strong class="text-[#F5F5F5]">Office:</strong> {SITE.officeAddress}<br />
+          <strong class="text-[#F5F5F5]">Plant:</strong> {SITE.factoryAddress}
+        </p>
+      </div>
+
+      <!-- Vehicle Solutions (SEO Internal Links) -->
+      <div>
+        <h3 class="font-display text-base font-bold tracking-wider text-[#F5F5F5] uppercase">Vehicle Solutions</h3>
+        <ul class="mt-4 space-y-2 text-xs">
+          {VEHICLE_CATEGORIES.map((cat) => (
+            <li>
+              <a href={`/solutions/${cat.slug}`} class="transition hover:text-[#B70917]">
+                {cat.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <!-- Company & Engineering -->
+      <div>
+        <h3 class="font-display text-base font-bold tracking-wider text-[#F5F5F5] uppercase">Engineering &amp; Company</h3>
+        <ul class="mt-4 space-y-2 text-xs">
+          <li><a href="/capabilities" class="transition hover:text-[#B70917]">Manufacturing Capabilities</a></li>
+          <li><a href="/projects" class="transition hover:text-[#B70917]">Project Case Studies</a></li>
+          <li><a href="/knowledge" class="transition hover:text-[#B70917]">Knowledge Centre</a></li>
+          <li><a href="/about" class="transition hover:text-[#B70917]">About Us</a></li>
+          <li><a href="/request-a-quote" class="transition hover:text-[#B70917]">Request a Quote</a></li>
+          <li><a href="/privacy-policy" class="transition hover:text-[#B70917]">Privacy Policy</a></li>
+          <li><a href="/terms-and-conditions" class="transition hover:text-[#B70917]">Terms &amp; Conditions</a></li>
+        </ul>
+      </div>
+
+      <!-- Direct Contact -->
+      <div>
+        <h3 class="font-display text-base font-bold tracking-wider text-[#F5F5F5] uppercase">Direct Contact</h3>
+        <ul class="mt-4 space-y-2.5 text-xs">
+          <li>
+            <a href={SITE.phoneHref} data-track="phone_click" class="font-semibold text-[#F5F5F5] hover:text-[#B70917]">
+              {SITE.phone}
+            </a>
+          </li>
+          <li>
+            <a href={`mailto:${SITE.email}`} data-track="email_click" class="hover:text-white">
+              {SITE.email}
+            </a>
+          </li>
+          <li>
+            <a
+              href={`https://wa.me/${SITE.whatsapp}?text=${encodeURIComponent('Hello KS Engineering Works, I am interested in discussing a special-purpose vehicle requirement. Please connect me with your engineering team.')}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track="whatsapp_click"
+              class="inline-flex items-center gap-1.5 text-emerald-400 hover:underline"
+            >
+              WhatsApp Engineering Desk
+            </a>
+          </li>
+        </ul>
+        <p class="mt-5 border-t border-white/10 pt-4 text-[11px] uppercase tracking-wider text-neutral-500">
+          Serving New Delhi &bull; Noida, UP &bull; Pan-India &amp; Export
+        </p>
+      </div>
+    </div>
+
+    <div class="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 text-xs text-neutral-500 sm:flex-row">
+      <p>&copy; {year} {SITE.name}. All Rights Reserved.</p>
+      <p>Special-Purpose Vehicle Engineering &amp; Fabrication</p>
+    </div>
+  </div>
+</footer>

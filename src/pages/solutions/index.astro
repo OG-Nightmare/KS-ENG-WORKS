@@ -1,0 +1,86 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { VEHICLE_CATEGORIES } from '@/data/site';
+import { VEHICLE_IMAGES } from '@/data/images';
+---
+
+<BaseLayout
+  title="Special-Purpose Vehicle Solutions | KS Engineering Works"
+  description="Explore custom OB/DSNG broadcast vans, Mobile Medical Units, communication vehicles, hydraulic expandable trucks, and special-purpose vehicles engineered in India."
+>
+  <section class="border-b border-white/10 bg-[#111111] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Vehicle Portfolio</span>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">
+        Special-Purpose Vehicle Solutions
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        Every vehicle is engineered in 3D CAD, fabricated across 9 specialized in-house departments, and tested prior to handover.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+      {VEHICLE_CATEGORIES.map((cat) => (
+        <article class="group flex flex-col border border-white/10 bg-[#191919] transition hover:border-[#B70917]">
+          <a href={`/solutions/${cat.slug}`} class="relative block aspect-video overflow-hidden bg-black">
+            <Picture
+              src={VEHICLE_IMAGES[cat.imageKey]}
+              formats={['avif', 'webp']}
+              widths={[480, 768]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              alt={cat.imageAlt}
+              loading="lazy"
+              decoding="async"
+              class="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+            />
+            <span class="absolute top-3 left-3 bg-[#111111]/90 px-2.5 py-1 text-[10px] font-semibold tracking-wider text-[#F5F5F5] uppercase">
+              {cat.sector}
+            </span>
+          </a>
+          <div class="flex flex-1 flex-col p-6">
+            <h2 class="font-display text-2xl font-bold text-[#F5F5F5] uppercase">
+              <a href={`/solutions/${cat.slug}`} class="hover:text-[#B70917]">{cat.title}</a>
+            </h2>
+            <p class="mt-2.5 flex-1 text-xs leading-relaxed text-[#A3A3A3]">{cat.tagline}</p>
+            <div class="mt-5 flex items-center justify-between border-t border-white/10 pt-4">
+              <a
+                href={`/solutions/${cat.slug}`}
+                class="text-xs font-bold tracking-wider text-[#F5F5F5] uppercase hover:text-[#B70917]"
+              >
+                View Specifications &rarr;
+              </a>
+              <a
+                href={`/request-a-quote?vehicle=${encodeURIComponent(cat.title)}`}
+                class="text-xs font-bold tracking-wider text-[#B70917] uppercase hover:underline"
+              >
+                Enquire
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <!-- Contextual Conversion CTA -->
+    <div class="mt-16 flex flex-col items-start justify-between gap-6 border border-white/15 bg-[#191919] p-8 sm:flex-row sm:items-center">
+      <div>
+        <h2 class="font-display text-2xl font-bold text-[#F5F5F5] uppercase sm:text-3xl">
+          Need a Custom Vehicle Solution?
+        </h2>
+        <p class="mt-2 max-w-xl text-sm text-[#A3A3A3]">
+          Share your chassis preference, payload weight, and operational workflow with our Noida engineering team.
+        </p>
+      </div>
+      <a
+        href="/request-a-quote"
+        data-track="quote_click"
+        class="btn-stripe bg-[#B70917] px-6 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+      >
+        Request a Quote
+      </a>
+    </div>
+  </section>
+</BaseLayout>

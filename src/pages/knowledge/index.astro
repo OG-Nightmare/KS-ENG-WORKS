@@ -1,0 +1,43 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { KNOWLEDGE_ARTICLES } from '@/data/site';
+---
+
+<BaseLayout
+  title="Engineering Knowledge Centre | KS Engineering Works"
+  description="Technical guides on special-purpose vehicle engineering, OB/DSNG broadcast integration, Mobile Medical Units, and auxiliary power systems."
+>
+  <section class="border-b border-white/10 bg-[#111111] py-16 sm:py-20">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Technical Resources</span>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">
+        Engineering Knowledge Centre
+      </h1>
+      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-[#A3A3A3] sm:text-base">
+        Practical engineering considerations for commissioning special-purpose vehicles, broadcast vans, mobile clinics, and auxiliary electrical systems.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+    <div class="grid gap-6 md:grid-cols-2">
+      {KNOWLEDGE_ARTICLES.map((art) => (
+        <article class="flex flex-col border border-white/10 bg-[#191919] p-6 transition hover:border-[#B70917]">
+          <div class="flex items-center justify-between text-[11px] font-semibold tracking-wider text-[#B70917] uppercase">
+            <span>{art.category}</span>
+            <span class="text-neutral-500">{art.readTime}</span>
+          </div>
+          <h2 class="mt-3 font-display text-2xl font-bold text-[#F5F5F5] uppercase">
+            <a href={`/knowledge/${art.slug}`} class="hover:text-[#B70917]">{art.title}</a>
+          </h2>
+          <p class="mt-3 flex-1 text-sm leading-relaxed text-[#A3A3A3]">{art.summary}</p>
+          <div class="mt-6 border-t border-white/10 pt-4">
+            <a href={`/knowledge/${art.slug}`} class="text-xs font-bold tracking-wider text-[#F5F5F5] uppercase hover:text-[#B70917]">
+              Read Technical Guide &rarr;
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

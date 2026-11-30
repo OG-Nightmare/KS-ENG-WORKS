@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+data/
+*.db
+*.sqlite
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Terms & Conditions | KS Engineering Works"
+  description="Terms and conditions governing custom vehicle fabrication quotations, technical specifications, and website use for KS Engineering Works."
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 class="font-display text-4xl font-bold text-[#F5F5F5] uppercase">Terms &amp; Conditions</h1>
+    <p class="mt-2 text-xs text-neutral-500">Last updated: December 2026</p>
+
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-[#A3A3A3]">
+      <p>
+        Welcome to {SITE.name}. By accessing <strong class="text-white">{SITE.url}</strong>, you agree to the following terms governing the use of our technical specifications and quotation requests.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">1. Custom Specifications &amp; Quotations</h2>
+      <p>
+        All vehicle configurations, chassis recommendations, and equipment integrations displayed on this website are indicative. Final build specifications, delivery schedules, and commercial terms are governed by a formal purchase order and approved CAD drawing.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">2. Intellectual Property</h2>
+      <p>
+        All custom vehicle designs, CAD drawings, photographs, and technical documentation on this website remain the property of {SITE.name}.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">3. Governing Law</h2>
+      <p>
+        These terms are governed by the laws of India, with jurisdiction in New Delhi. For questions, contact {SITE.officeAddress}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

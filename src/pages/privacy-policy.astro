@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { SITE } from '@/data/site';
+---
+
+<BaseLayout
+  title="Privacy Policy | KS Engineering Works"
+  description="Privacy Policy for KS Engineering Works detailing how business enquiry and contact form information is handled."
+>
+  <section class="mx-auto max-w-3xl px-4 py-16 sm:px-6 lg:px-8">
+    <h1 class="font-display text-4xl font-bold text-[#F5F5F5] uppercase">Privacy Policy</h1>
+    <p class="mt-2 text-xs text-neutral-500">Last updated: December 2026</p>
+
+    <div class="mt-8 space-y-6 text-sm leading-relaxed text-[#A3A3A3]">
+      <p>
+        {SITE.name} ("we", "our", "us") respects your privacy and is committed to protecting the business and contact details you share when submitting a project enquiry on <strong class="text-white">{SITE.url}</strong>.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">1. Information We Collect</h2>
+      <p>
+        When you submit an enquiry via our Project Enquiry / RFQ form, we collect your name, organisation name, email address, phone number, project specifications, and any optional attachment solely to prepare technical proposals and quotations.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">2. Data Protection &amp; Use</h2>
+      <p>
+        Submitted enquiry records are stored securely for lead coordination and are never sold, rented, or traded with third parties. Analytics tracking records only aggregate interaction events and never transmits personal names, emails, or phone numbers.
+      </p>
+      <h2 class="font-display text-xl font-bold text-white uppercase">3. Contact</h2>
+      <p>
+        For privacy inquiries, contact <a href={`mailto:${SITE.email}`} class="text-[#B70917] underline">{SITE.email}</a> or {SITE.officeAddress}.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

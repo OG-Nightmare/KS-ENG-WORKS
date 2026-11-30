@@ -1,0 +1,288 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { isAuthenticated } from '@/lib/auth';
+import { getLeadAnalytics, listLeads } from '@/lib/db';
+
+export const prerender = false;
+
+const authed = isAuthenticated(Astro.cookies);
+const leads = authed ? listLeads() : [];
+const analytics = authed ? getLeadAnalytics() : null;
+---
+
+<BaseLayout
+  title="Lead Management Dashboard | KS Engineering Works"
+  description="Internal enquiry and lead management dashboard for KS Engineering Works."
+  noindex={true}
+>
+  <section class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
+    {!authed ? (
+      <div class="mx-auto max-w-md border border-white/15 bg-[#191919] p-8">
+        <span class="font-tech text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">
+          Restricted Access
+        </span>
+        <h1 class="mt-2 font-display text-3xl text-white uppercase">Admin Lead Portal</h1>
+        <p class="mt-2 text-xs text-neutral-400">
+          Sign in with the administrator password configured in <code class="text-neutral-200">ADMIN_PASSWORD</code>.
+        </p>
+
+        <form id="admin-login-form" class="mt-6 space-y-4">
+          <div>
+            <label for="admin-password" class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+              Administrator Password
+            </label>
+            <input
+              id="admin-password"
+              type="password"
+              required
+              class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#B70917] focus:outline-none"
+            />
+          </div>
+          <button
+            type="submit"
+            class="w-full bg-[#B70917] px-5 py-3 text-xs font-bold tracking-[0.2em] text-white uppercase hover:bg-[#990713]"
+          >
+            Sign In
+          </button>
+          <p id="login-error" class="hidden text-xs text-red-400"></p>
+        </form>
+      </div>
+    ) : (
+      <div>
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-white/10 pb-6">
+          <div>
+            <span class="font-tech text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">
+              Lead Management
+            </span>
+            <h1 class="mt-1 font-display text-3xl text-white uppercase sm:text-4xl">
+              Enquiry Dashboard
+            </h1>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <a
+              href="/api/admin/leads?format=csv"
+              class="border border-white/20 bg-[#191919] px-4 py-2 text-xs font-bold tracking-wider text-white uppercase hover:border-[#B70917]"
+            >
+              Export CSV
+            </a>
+            <button
+              id="admin-logout-btn"
+              type="button"
+              class="border border-white/15 px-4 py-2 text-xs font-bold tracking-wider text-neutral-300 uppercase hover:text-white"
+            >
+              Sign Out
+            </button>
+          </div>
+        </div>
+
+        <!-- KPI Summary -->
+        {analytics && (
+          <div class="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-6">
+            <div class="border border-white/10 bg-[#191919] p-4">
+              <p class="font-tech text-[11px] text-neutral-400 uppercase">Total</p>
+              <p class="mt-1 font-display text-3xl text-white">{analytics.total}</p>
+            </div>
+            {(['New', 'Contacted', 'Qualified', 'Converted', 'Closed'] as const).map((st) => (
+              <div class="border border-white/10 bg-[#191919] p-4">
+                <p class="font-tech text-[11px] text-neutral-400 uppercase">{st}</p>
+                <p class="mt-1 font-display text-3xl text-white">{analytics.byStatus[st]}</p>
+              </div>
+            ))}
+          </div>
+        )}
+
+        <!-- Category / Source / Monthly Breakdown -->
+        {analytics && (
+          <div class="mt-6 grid gap-4 md:grid-cols-3">
+            <div class="border border-white/10 bg-[#191919] p-4">
+              <h2 class="font-tech text-xs font-semibold tracking-wider text-neutral-300 uppercase">By Vehicle Category</h2>
+              <ul class="mt-3 space-y-1.5 text-xs text-neutral-400">
+                {Object.entries(analytics.byCategory).map(([k, v]) => (
+                  <li class="flex justify-between"><span>{k}</span><strong class="text-white">{v}</strong></li>
+                ))}
+              </ul>
+            </div>
+            <div class="border border-white/10 bg-[#191919] p-4">
+              <h2 class="font-tech text-xs font-semibold tracking-wider text-neutral-300 uppercase">By Source</h2>
+              <ul class="mt-3 space-y-1.5 text-xs text-neutral-400">
+                {Object.entries(analytics.bySource).map(([k, v]) => (
+                  <li class="flex justify-between"><span>{k}</span><strong class="text-white">{v}</strong></li>
+                ))}
+              </ul>
+            </div>
+            <div class="border border-white/10 bg-[#191919] p-4">
+              <h2 class="font-tech text-xs font-semibold tracking-wider text-neutral-300 uppercase">Monthly Trend</h2>
+              <ul class="mt-3 space-y-1.5 text-xs text-neutral-400">
+                {Object.entries(analytics.byMonth).map(([k, v]) => (
+                  <li class="flex justify-between"><span>{k}</span><strong class="text-white">{v}</strong></li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
+
+        <!-- Filters -->
+        <div class="mt-8 flex flex-wrap gap-3">
+          <input
+            id="lead-search"
+            type="search"
+            placeholder="Search by name, company, email, ref ID..."
+            class="min-w-[240px] flex-1 border border-white/15 bg-[#191919] px-3.5 py-2 text-xs text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+          />
+          <select
+            id="status-filter"
+            class="border border-white/15 bg-[#191919] px-3 py-2 text-xs text-white focus:border-[#B70917] focus:outline-none"
+          >
+            <option value="ALL">All Statuses</option>
+            <option value="New">New</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Qualified">Qualified</option>
+            <option value="Converted">Converted</option>
+            <option value="Closed">Closed</option>
+          </select>
+        </div>
+
+        <!-- Leads Table -->
+        <div class="mt-4 overflow-x-auto border border-white/10 bg-[#191919]">
+          <table class="w-full text-left text-xs">
+            <thead class="border-b border-white/10 bg-[#111111] font-tech text-[11px] tracking-wider text-neutral-400 uppercase">
+              <tr>
+                <th class="px-4 py-3">Ref &amp; Date</th>
+                <th class="px-4 py-3">Contact</th>
+                <th class="px-4 py-3">Requirement</th>
+                <th class="px-4 py-3">Status</th>
+                <th class="px-4 py-3">Internal Notes</th>
+                <th class="px-4 py-3">Save</th>
+              </tr>
+            </thead>
+            <tbody id="leads-tbody" class="divide-y divide-white/10">
+              {leads.length === 0 ? (
+                <tr>
+                  <td colspan="6" class="px-4 py-8 text-center text-neutral-400">
+                    No enquiries recorded yet.
+                  </td>
+                </tr>
+              ) : (
+                leads.map((lead) => (
+                  <tr
+                    class="lead-row hover:bg-white/[0.02]"
+                    data-id={lead.id}
+                    data-status={lead.status}
+                    data-search={`${lead.ref_id} ${lead.full_name} ${lead.organization} ${lead.email} ${lead.vehicle_category}`.toLowerCase()}
+                  >
+                    <td class="px-4 py-3 align-top">
+                      <div class="font-mono font-semibold text-white">{lead.ref_id}</div>
+                      <div class="mt-0.5 text-[11px] text-neutral-400">{lead.created_at.slice(0, 16).replace('T', ' ')}</div>
+                      <div class="mt-0.5 text-[10px] text-neutral-500">From: {lead.origin_page}</div>
+                    </td>
+                    <td class="px-4 py-3 align-top">
+                      <div class="font-semibold text-white">{lead.full_name}</div>
+                      <div class="text-neutral-300">{lead.organization}</div>
+                      <div class="text-neutral-400">{lead.email} &bull; {lead.phone}</div>
+                    </td>
+                    <td class="max-w-xs px-4 py-3 align-top">
+                      <div class="font-semibold text-[#B70917]">{lead.vehicle_category}</div>
+                      <p class="mt-1 text-neutral-300">{lead.description}</p>
+                      {(lead.vehicle_count || lead.timeline || lead.budget) && (
+                        <div class="mt-1 text-[11px] text-neutral-500">
+                          {lead.vehicle_count && `Qty: ${lead.vehicle_count} `}
+                          {lead.timeline && `• ${lead.timeline} `}
+                          {lead.budget && `• Budget: ${lead.budget}`}
+                        </div>
+                      )}
+                    </td>
+                    <td class="px-4 py-3 align-top">
+                      <select class="row-status border border-white/15 bg-[#111111] px-2.5 py-1.5 text-xs text-white">
+                        {(['New', 'Contacted', 'Qualified', 'Converted', 'Closed'] as const).map((s) => (
+                          <option value={s} selected={lead.status === s}>{s}</option>
+                        ))}
+                      </select>
+                    </td>
+                    <td class="px-4 py-3 align-top">
+                      <textarea
+                        rows="2"
+                        class="row-notes w-48 border border-white/15 bg-[#111111] p-2 text-xs text-white"
+                        placeholder="Internal notes..."
+                      >{lead.internal_notes}</textarea>
+                    </td>
+                    <td class="px-4 py-3 align-top">
+                      <button
+                        type="button"
+                        class="save-row-btn bg-[#B70917] px-3 py-1.5 text-[11px] font-bold tracking-wider text-white uppercase hover:bg-[#990713]"
+                      >
+                        Update
+                      </button>
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    )}
+  </section>
+</BaseLayout>
+
+<script>
+  const loginForm = document.getElementById('admin-login-form');
+  loginForm?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const pw = (document.getElementById('admin-password') as HTMLInputElement).value;
+    const errEl = document.getElementById('login-error');
+    const res = await fetch('/api/admin/leads', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ password: pw }),
+    });
+    if (res.ok) {
+      window.location.reload();
+    } else if (errEl) {
+      const data = await res.json().catch(() => ({}));
+      errEl.textContent = data.error || 'Authentication failed.';
+      errEl.classList.remove('hidden');
+    }
+  });
+
+  document.getElementById('admin-logout-btn')?.addEventListener('click', async () => {
+    await fetch('/api/admin/logout', { method: 'POST' });
+    window.location.reload();
+  });
+
+  const searchInput = document.getElementById('lead-search') as HTMLInputElement | null;
+  const statusFilter = document.getElementById('status-filter') as HTMLSelectElement | null;
+  const applyFilters = () => {
+    const q = (searchInput?.value || '').toLowerCase().trim();
+    const st = statusFilter?.value || 'ALL';
+    document.querySelectorAll<HTMLElement>('.lead-row').forEach((row) => {
+      const matchQ = !q || (row.dataset.search || '').includes(q);
+      const matchS = st === 'ALL' || row.dataset.status === st;
+      row.style.display = matchQ && matchS ? '' : 'none';
+    });
+  };
+  searchInput?.addEventListener('input', applyFilters);
+  statusFilter?.addEventListener('change', applyFilters);
+
+  document.querySelectorAll<HTMLButtonElement>('.save-row-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const row = btn.closest<HTMLElement>('.lead-row');
+      if (!row) return;
+      const id = Number(row.dataset.id);
+      const status = row.querySelector<HTMLSelectElement>('.row-status')?.value;
+      const internal_notes = row.querySelector<HTMLTextAreaElement>('.row-notes')?.value;
+      btn.textContent = '...';
+      const res = await fetch('/api/admin/leads', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id, status, internal_notes }),
+      });
+      if (res.ok) {
+        row.dataset.status = status || '';
+        btn.textContent = 'Saved';
+        setTimeout(() => { btn.textContent = 'Update'; }, 1500);
+      } else {
+        btn.textContent = 'Error';
+      }
+    });
+  });
+</script>

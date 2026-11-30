@@ -1,0 +1,27 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import EnquiryForm from '@/components/EnquiryForm.astro';
+---
+
+<BaseLayout
+  title="Request a Custom Vehicle Quote | KS Engineering Works"
+  description="Submit your custom vehicle specification, chassis preference, and project timeline to receive a technical quotation from KS Engineering Works."
+>
+  <section class="border-b border-white/10 bg-[#111111] py-16">
+    <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
+      <span class="text-xs font-semibold tracking-[0.2em] text-[#B70917] uppercase">Technical Consultation</span>
+      <h1 class="mt-2 font-display text-4xl font-bold text-[#F5F5F5] uppercase sm:text-5xl">
+        Request a Quote
+      </h1>
+      <p class="mt-3 text-sm text-[#A3A3A3] sm:text-base">
+        Provide your operational requirements below. Our engineering team will review your chassis, payload, and integration brief.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-4xl px-4 py-14 sm:px-6 lg:px-8">
+    <div class="border border-white/10 bg-[#191919] p-6 sm:p-8">
+      <EnquiryForm originPage="/request-a-quote" />
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,12 @@
+old_url,new_url,http_status,notes
+https://ksengineeringwork.com/,https://ksengineeringwork.com/,200,Preserved root URL with upgraded content and schema
+https://ksengineeringwork.com/projects-by-us,https://ksengineeringwork.com/projects,301,Redirects old carousel page to filterable project portfolio
+https://ksengineeringwork.com/about-us,https://ksengineeringwork.com/about,301,Redirects old About Us slug to upgraded Company Profile
+https://ksengineeringwork.com/contact-us,https://ksengineeringwork.com/contact,301,Redirects old Contact slug to upgraded Contact & RFQ page
+https://ksengineeringwork.com/privacy-policy,https://ksengineeringwork.com/privacy-policy,200,Preserved URL; replaced placeholder text with real policy
+https://ksengineeringwork.com/terms-and-conditions,https://ksengineeringwork.com/terms-and-conditions,200,Preserved URL; replaced template text with real terms
+https://ksengineeringwork.com/vehicles/ob-dsng-vans,https://ksengineeringwork.com/solutions/ob-dsng-vans,301,Redirects earlier v1 vehicle slug to /solutions/*
+https://ksengineeringwork.com/vehicles/mobile-medical-vans,https://ksengineeringwork.com/solutions/mobile-medical-vehicles,301,Redirects earlier v1 vehicle slug to /solutions/*
+https://ksengineeringwork.com/vehicles/expandable-exhibition-vans,https://ksengineeringwork.com/solutions/expandable-vehicles,301,Redirects earlier v1 vehicle slug to /solutions/*
+https://ksengineeringwork.com/vehicles/custom-utility-armored-vans,https://ksengineeringwork.com/solutions/custom-special-purpose-vehicles,301,Redirects earlier v1 vehicle slug to /solutions/*
+https://ksengineeringwork.com/sitemap.ols.xml,https://ksengineeringwork.com/sitemap-index.xml,410/Update,Removed broken GoDaddy OLS sitemap reference

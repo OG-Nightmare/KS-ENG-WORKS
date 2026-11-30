@@ -1,0 +1,293 @@
+---
+import { VEHICLE_CATEGORIES } from '@/data/site';
+
+export interface Props {
+  preselectedVehicle?: string;
+  preselectedProject?: string;
+  originPage?: string;
+  compact?: boolean;
+}
+
+const {
+  preselectedVehicle = '',
+  preselectedProject = '',
+  originPage = Astro.url.pathname,
+  compact = false,
+} = Astro.props;
+---
+
+<form
+  class="ks-enquiry-form space-y-5"
+  data-preselected-vehicle={preselectedVehicle}
+  data-preselected-project={preselectedProject}
+  novalidate
+>
+  <!-- Honeypot anti-spam field -->
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this blank <input type="text" name="website_url" tabindex="-1" autocomplete="off" /></label>
+  </div>
+
+  <input type="hidden" name="origin_page" value={originPage} />
+  <input type="hidden" name="project_context" value={preselectedProject} />
+  <input type="hidden" name="utm_source" value="" />
+  <input type="hidden" name="utm_medium" value="" />
+  <input type="hidden" name="utm_campaign" value="" />
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+        Full Name <span class="text-[#B70917]">*</span>
+      </label>
+      <input
+        name="full_name"
+        type="text"
+        required
+        autocomplete="name"
+        placeholder="e.g. Rajesh Sharma"
+        class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+        Company / Organisation <span class="text-[#B70917]">*</span>
+      </label>
+      <input
+        name="organization"
+        type="text"
+        required
+        autocomplete="organization"
+        placeholder="Organisation or Department"
+        class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <div class="grid gap-5 sm:grid-cols-2">
+    <div>
+      <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+        Work Email <span class="text-[#B70917]">*</span>
+      </label>
+      <input
+        name="email"
+        type="email"
+        required
+        autocomplete="email"
+        placeholder="name@organisation.in"
+        class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+      />
+    </div>
+    <div>
+      <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+        Phone / WhatsApp <span class="text-[#B70917]">*</span>
+      </label>
+      <input
+        name="phone"
+        type="tel"
+        required
+        autocomplete="tel"
+        placeholder="+91 98XXX XXXXX"
+        class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+      />
+    </div>
+  </div>
+
+  <div>
+    <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+      Vehicle or Service Requirement <span class="text-[#B70917]">*</span>
+    </label>
+    <select
+      name="vehicle_category"
+      required
+      class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white focus:border-[#B70917] focus:outline-none"
+    >
+      <option value="">Select a vehicle or engineering category</option>
+      {VEHICLE_CATEGORIES.map((cat) => (
+        <option value={cat.title} selected={preselectedVehicle === cat.title}>
+          {cat.title}
+        </option>
+      ))}
+      <option value="Engineering Design & Custom Fabrication">Engineering Design &amp; Custom Fabrication</option>
+      <option value="Other Special-Purpose Vehicle">Other Special-Purpose Vehicle</option>
+    </select>
+  </div>
+
+  <div>
+    <label class="block text-xs font-semibold tracking-wider text-neutral-300 uppercase">
+      Project Description &amp; Technical Requirements <span class="text-[#B70917]">*</span>
+    </label>
+    <textarea
+      name="description"
+      rows={compact ? 3 : 4}
+      required
+      placeholder="Preferred chassis platform, equipment/rack load, HVAC/DG needs, and deployment environment..."
+      class="mt-1.5 w-full border border-white/15 bg-[#111111] px-3.5 py-2.5 text-sm text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+    ></textarea>
+  </div>
+
+  <!-- Optional Specification Fields (Low-Friction Collapsible) -->
+  <details class="border border-white/10 bg-[#141414] p-4">
+    <summary class="cursor-pointer font-tech text-xs font-semibold tracking-wider text-neutral-300 uppercase select-none hover:text-white">
+      + Optional Project Details (Budget, Timeline, Quantity, Attachment)
+    </summary>
+    <div class="mt-4 grid gap-4 sm:grid-cols-2">
+      <div>
+        <label class="block text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">Number of Vehicles</label>
+        <input
+          name="vehicle_count"
+          type="text"
+          placeholder="e.g. 1 unit / 5-unit fleet"
+          class="mt-1 w-full border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+        />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">Expected Timeline</label>
+        <select
+          name="timeline"
+          class="mt-1 w-full border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-[#B70917] focus:outline-none"
+        >
+          <option value="">Select timeline</option>
+          <option value="Immediate (1-2 Months)">Immediate (1–2 Months)</option>
+          <option value="Quarter (3-4 Months)">Quarter (3–4 Months)</option>
+          <option value="Tender / Planning (4+ Months)">Tender / Planning (4+ Months)</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">Estimated Budget</label>
+        <input
+          name="budget"
+          type="text"
+          placeholder="Optional (INR / USD)"
+          class="mt-1 w-full border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white placeholder-neutral-500 focus:border-[#B70917] focus:outline-none"
+        />
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">Preferred Contact Method</label>
+        <select
+          name="preferred_contact"
+          class="mt-1 w-full border border-white/15 bg-[#111111] px-3 py-2 text-xs text-white focus:border-[#B70917] focus:outline-none"
+        >
+          <option value="Phone">Phone Call</option>
+          <option value="Email">Email</option>
+          <option value="WhatsApp">WhatsApp</option>
+        </select>
+      </div>
+      <div class="sm:col-span-2">
+        <label class="block text-[11px] font-semibold tracking-wider text-neutral-400 uppercase">
+          Supporting Document (PDF, DWG, DXF, JPG, PNG, DOCX — max 5 MB)
+        </label>
+        <input
+          name="attachment"
+          type="file"
+          accept=".pdf,.dwg,.dxf,.png,.jpg,.jpeg,.doc,.docx"
+          class="mt-1 w-full border border-white/15 bg-[#111111] px-3 py-2 text-xs text-neutral-300 file:mr-3 file:border-0 file:bg-[#B70917] file:px-3 file:py-1 file:text-xs file:font-semibold file:text-white"
+        />
+      </div>
+    </div>
+  </details>
+
+  <label class="flex items-start gap-2.5 text-xs text-neutral-400">
+    <input type="checkbox" name="consent" required class="mt-0.5 accent-[#B70917]" />
+    <span>
+      I consent to KS Engineering Works processing these project details to respond to my enquiry in accordance with the
+      <a href="/privacy-policy" class="text-white underline hover:text-[#B70917]">Privacy Policy</a>.
+    </span>
+  </label>
+
+  <div class="flex flex-wrap items-center gap-4">
+    <button
+      type="submit"
+      class="submit-btn btn-stripe inline-flex items-center gap-3 bg-[#B70917] px-7 py-3.5 text-xs font-bold tracking-[0.2em] text-white uppercase transition hover:bg-[#990713] disabled:opacity-50"
+    >
+      <span class="btn-label">Submit Project Enquiry</span>
+      <span aria-hidden="true">&rarr;</span>
+    </button>
+    <span class="text-[11px] text-neutral-500">All fields marked * are required.</span>
+  </div>
+
+  <div class="form-feedback hidden border p-4 text-sm" role="status" aria-live="polite"></div>
+</form>
+
+<script>
+  import { trackEvent } from '@/lib/analytics';
+
+  document.querySelectorAll<HTMLFormElement>('.ks-enquiry-form').forEach((form) => {
+    const params = new URLSearchParams(window.location.search);
+    const vehicleParam = params.get('vehicle') || form.dataset.preselectedVehicle;
+    const projectParam = params.get('project') || form.dataset.preselectedProject;
+
+    const vehicleSelect = form.querySelector<HTMLSelectElement>('select[name="vehicle_category"]');
+    if (vehicleParam && vehicleSelect) {
+      for (const opt of Array.from(vehicleSelect.options)) {
+        if (opt.value.toLowerCase() === vehicleParam.toLowerCase() || opt.value.toLowerCase().includes(vehicleParam.toLowerCase())) {
+          vehicleSelect.value = opt.value;
+          break;
+        }
+      }
+    }
+
+    const projectInput = form.querySelector<HTMLInputElement>('input[name="project_context"]');
+    if (projectParam && projectInput) projectInput.value = projectParam;
+
+    for (const key of ['utm_source', 'utm_medium', 'utm_campaign']) {
+      const val = params.get(key) || sessionStorage.getItem(key) || '';
+      if (params.get(key)) sessionStorage.setItem(key, val);
+      const input = form.querySelector<HTMLInputElement>(`input[name="${key}"]`);
+      if (input) input.value = val;
+    }
+
+    let formStarted = false;
+    form.addEventListener('focusin', () => {
+      if (!formStarted) {
+        formStarted = true;
+        trackEvent('form_start', { form_location: window.location.pathname });
+      }
+    });
+
+    const submitBtn = form.querySelector<HTMLButtonElement>('.submit-btn');
+    const btnLabel = form.querySelector<HTMLElement>('.btn-label');
+    const feedback = form.querySelector<HTMLElement>('.form-feedback');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!form.checkValidity()) {
+        form.reportValidity();
+        return;
+      }
+
+      if (submitBtn) submitBtn.disabled = true;
+      if (btnLabel) btnLabel.textContent = 'Submitting...';
+      feedback?.classList.add('hidden');
+
+      try {
+        const res = await fetch('/api/enquiries', {
+          method: 'POST',
+          body: new FormData(form),
+        });
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          throw new Error(data.error || 'Submission failed.');
+        }
+
+        trackEvent('generate_lead', {
+          vehicle_category: vehicleSelect?.value || 'unspecified',
+          origin_page: window.location.pathname,
+        });
+
+        if (feedback) {
+          feedback.className = 'form-feedback border border-emerald-500/40 bg-emerald-950/60 p-4 text-sm text-emerald-200';
+          feedback.innerHTML = `<strong>Enquiry Received.</strong> Reference ID: <span class="font-mono text-white">${data.ref_id}</span>. Our engineering team will review your specification and respond shortly.`;
+        }
+        form.reset();
+      } catch (err) {
+        if (feedback) {
+          feedback.className = 'form-feedback border border-[#B70917] bg-red-950/50 p-4 text-sm text-red-200';
+          feedback.textContent = err instanceof Error ? err.message : 'Unable to submit enquiry. Please contact us directly.';
+        }
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+        if (btnLabel) btnLabel.textContent = 'Submit Project Enquiry';
+      }
+    });
+  });
+</script>
