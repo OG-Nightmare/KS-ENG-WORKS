@@ -33,7 +33,8 @@ let dbInstance: DatabaseSync | null = null;
 
 function getDb(): DatabaseSync {
   if (dbInstance) return dbInstance;
-  const dbPath = process.env.LEADS_DB_PATH || path.join(process.cwd(), 'data', 'leads.sqlite');
+  const defaultPath = process.env.VERCEL ? '/tmp/leads.sqlite' : path.join(process.cwd(), 'data', 'leads.sqlite');
+  const dbPath = process.env.LEADS_DB_PATH || defaultPath;
   fs.mkdirSync(path.dirname(dbPath), { recursive: true });
   const db = new DatabaseSync(dbPath);
   db.exec(`
