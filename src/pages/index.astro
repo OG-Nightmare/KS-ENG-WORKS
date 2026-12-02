@@ -169,7 +169,7 @@ const qaChecks = [
         {VERIFIED_STATS.map((stat) => (
           <div class="p-6 sm:p-8">
             <div class="font-display text-4xl font-bold text-[#F5F5F5] sm:text-5xl">
-              <span class="stat-counter" data-target={stat.value}>0</span><span class="text-[#B70917]">{stat.suffix}</span>
+              <span class="stat-counter" data-target={stat.value}>{stat.value.toLocaleString('en-IN')}</span><span class="text-[#B70917]">{stat.suffix}</span>
             </div>
             <div class="mt-2 text-xs font-medium tracking-wider text-[#A3A3A3] uppercase">
               {stat.label}
@@ -187,7 +187,7 @@ const qaChecks = [
         <div data-reveal="up" class="lg:col-span-5">
           <h2 class="font-display text-4xl leading-[0.95] font-bold uppercase sm:text-5xl lg:text-6xl">
             <span class="block" style="color: transparent; -webkit-text-stroke: 1.5px rgba(255, 255, 255, 0.85);">
-              Unrivaled in Design
+              Precision in Design
             </span>
             <span class="mt-1 block text-white">
               Unstoppable in<br />Execution
@@ -210,7 +210,7 @@ const qaChecks = [
             </div>
             <div>
               <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">FRP &amp; Pattern Moulding</h4>
-              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Seamless anti-microbial &amp; aerodynamic shells</p>
+              <p class="mt-1.5 text-xs leading-relaxed text-white/90">Single-piece anti-microbial &amp; aerodynamic shells</p>
             </div>
             <div>
               <h4 class="font-display text-lg font-bold tracking-wide text-white uppercase">7-Stage Pre-Treatment</h4>
@@ -239,7 +239,7 @@ const qaChecks = [
         </div>
         <div data-reveal="up" class="lg:col-span-6">
           <p class="max-w-xl text-sm leading-relaxed text-neutral-300">
-            Led by {SITE.promoter}, KS Engineering Works houses 9 specialized shops under one roof—trusted by NSG, NTRO, Doordarshan, Delhi Police, IIT Roorkee, and Schneider Electric.
+            Led by {SITE.promoter}, KS Engineering Works houses 9 specialized shops under one roof, trusted by NSG, NTRO, Doordarshan, Delhi Police, IIT Roorkee, and Schneider Electric.
           </p>
           <div class="mt-7">
             <a

@@ -104,17 +104,18 @@
 .montage-slide-3 { animation-delay: 9s; }
 .montage-slide-4 { animation-delay: 14s; }
 
-/* Fluid GPU Scroll Reveals */
-[data-reveal] {
-  opacity: 0;
-  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: opacity, transform;
+/* Hero Entrance & Micro-Interactions (No scroll-hidden fade-ins) */
+@keyframes hero-enter {
+  from { opacity: 0; transform: translate3d(0, 12px, 0); }
+  to { opacity: 1; transform: translate3d(0, 0, 0); }
 }
-[data-reveal="up"] { transform: translate3d(0, 22px, 0); }
-[data-reveal="left"] { transform: translate3d(-24px, 0, 0); }
-[data-reveal="right"] { transform: translate3d(24px, 0, 0); }
-[data-reveal="zoom"] { transform: scale(0.96); }
-[data-reveal].is-visible { opacity: 1; transform: translate3d(0, 0, 0) scale(1); }
+[data-enter] {
+  animation: hero-enter 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+[data-reveal] {
+  opacity: 1;
+  transform: none;
+}
 
 /* 4-Photo Synchronized Outward Sliders (Sync -> Clockwise -> Sync -> Anti-Clockwise) */
 @keyframes quad-tl {

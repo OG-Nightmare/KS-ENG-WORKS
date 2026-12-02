@@ -2,6 +2,7 @@
 /dist/
 /.astro/
 /.vercel/
+/.taste-skill/
 .env
 .env.*
 !.env.example

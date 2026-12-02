@@ -84,12 +84,12 @@ export const VEHICLE_CATEGORIES: VehicleCategory[] = [
     h1: 'Mobile Medical Units (MMUs) & Custom Ambulances',
     tagline: 'Hospital-grade mobile healthcare clinics engineered to reach urban and remote communities.',
     summary:
-      'Our Mobile Medical Vans and Ambulances bring diagnostics, primary care, and emergency response directly to the field. Engineered with seamless, washable FRP/aluminium interiors, medical gas manifolds, cold-chain power, and vibration-isolated equipment mounts for NGOs, CSR programs, and state health missions.',
+      'Our Mobile Medical Vans and Ambulances bring diagnostics, primary care, and emergency response directly to the field. Engineered with joint-free, washable FRP/aluminium interiors, medical gas manifolds, cold-chain power, and vibration-isolated equipment mounts for NGOs, CSR programs, and state health missions.',
     imageKey: 'medical',
     imageAlt: 'Custom Mobile Medical Unit van fabricated by KS Engineering Works',
     chassisOptions: ['Force Traveller 3350 / 4020', 'Tata Winger / Starbus', 'Eicher Skyline', 'Ashok Leyland Chassis'],
     keySpecs: [
-      { label: 'Interior Finish', value: 'Seamless, washable FRP moulding & anti-skid flooring' },
+      { label: 'Interior Finish', value: 'Single-piece, washable FRP moulding & anti-skid flooring' },
       { label: 'Medical Power', value: 'Pure sine-wave inverter, shore power & silent generator' },
       { label: 'Water & Hygiene', value: 'Stainless steel clean/grey water tanks, washbasin & biomedical bin' },
       { label: 'Exterior Awning', value: 'Retractable side awning with LED examination lighting' },
@@ -263,7 +263,7 @@ export const MANUFACTURING_DEPARTMENTS: ManufacturingDepartment[] = [
   {
     id: 'frp-moulding',
     name: 'FRP, Pattern & Mould Making',
-    summary: 'In-house pattern making and Fibre-Reinforced Plastic (FRP) moulding for aerodynamic roof pods and seamless interiors.',
+    summary: 'In-house pattern making and Fibre-Reinforced Plastic (FRP) moulding for aerodynamic roof pods and joint-free interiors.',
     expertise: 'Custom SatCom radomes, aerodynamic cab fairings, hygienic medical shells',
     applications: 'Mobile Medical Units, SatCom SUV roof pods, ambulance interiors',
     imageKey: 'medical',
@@ -473,7 +473,7 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
     title: 'Mobile Medical Units (MMUs) for Healthcare Outreach',
     category: 'Healthcare',
     client: 'Save The Children & NGO Partners',
-    summary: 'Self-contained diagnostic and primary-care medical vans featuring seamless FRP interiors, medical-grade power, and climate conditioning.',
+    summary: 'Self-contained diagnostic and primary-care medical vans featuring joint-free FRP interiors, medical-grade power, and climate conditioning.',
     overview:
       'Designed for rural and urban healthcare outreach, these Mobile Medical Units combine a doctor consultation room, diagnostic equipment bay, pharmacy storage, and clean/grey water systems.',
     requirements: [
@@ -486,12 +486,12 @@ export const PROJECT_CASE_STUDIES: ProjectCaseStudy[] = [
       'Preventing thermal heat gain in remote high-temperature deployments',
     ],
     solutions: [
-      'In-house FRP moulded interior shells with seamless joints',
+      'In-house FRP moulded interior shells with joint-free panels',
       'Pure sine-wave inverter, shore power, medical gas mounts & roof HVAC',
     ],
     capabilitiesUsed: ['FRP, Pattern & Mould Making', 'Carpentry & Interior Fabrication', 'Electrical & RF Integration', 'Quality Control & Rain Testing'],
     specs: [
-      { label: 'Interior', value: 'Seamless FRP moulding & anti-skid vinyl floor' },
+      { label: 'Interior', value: 'Single-piece FRP moulding & anti-skid vinyl floor' },
       { label: 'Hygiene', value: 'SS clean/grey water tanks & washbasin' },
       { label: 'Power', value: 'Pure sine-wave inverter, shore power & DG' },
     ],
@@ -595,12 +595,12 @@ export const KNOWLEDGE_ARTICLES: KnowledgeArticle[] = [
     slug: 'mobile-medical-vehicle-design-considerations',
     title: 'Mobile Medical Vehicle Design Considerations for Clinical Outreach',
     category: 'Healthcare',
-    metaDescription: 'Essential design factors for Mobile Medical Units (MMUs): seamless FRP interiors, medical gas piping, cold-chain power, and patient ergonomics.',
+    metaDescription: 'Essential design factors for Mobile Medical Units (MMUs): single-piece FRP interiors, medical gas piping, cold-chain power, and patient ergonomics.',
     readTime: '4 min read',
     summary: 'Engineering hygienic, thermally stable, and power-autonomous Mobile Medical Units (MMUs) for rural and urban healthcare missions.',
     sections: [
       {
-        heading: 'Seamless, Washable FRP Interiors',
+        heading: 'Single-Piece, Washable FRP Interiors',
         body: 'Clinical outreach vans operate in dusty environments. Moulded Fibre-Reinforced Plastic (FRP) interior shells eliminate sharp crevices, resist disinfectants, and maintain a clean clinical environment.',
       },
       {
